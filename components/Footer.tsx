@@ -1,0 +1,52 @@
+"use client";
+
+import { useState } from "react";
+import { INSTAGRAM } from "@/data/site";
+
+export default function Footer() {
+  // Newsletter is visual only for now: no email service is connected yet.
+  const [joined, setJoined] = useState(false);
+
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="foot-top">
+          <div>
+            <h3>Hot roll drops, new spots & dessert specials.</h3>
+            <form
+              className="news"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setJoined(true);
+              }}
+            >
+              <input type="email" placeholder="your@email.com" aria-label="Email" required />
+              <button className="btn btn-pink" type="submit">
+                {joined ? "Obrigado! ✓" : "Join →"}
+              </button>
+            </form>
+          </div>
+          <nav className="foot-links">
+            <a href="#menu">Menu</a>
+            <a href={INSTAGRAM} target="_blank" rel="noopener">
+              Instagram
+            </a>
+            <a href="#sweet">Dessert</a>
+            <a href="#">TikTok</a>
+            <a href="#catering">Catering</a>
+            <a href="#">Google Maps</a>
+            <a href="#visit">Find us</a>
+            <a href="#">Gift cards</a>
+          </nav>
+        </div>
+      </div>
+      <div className="giant" aria-hidden="true">
+        <img src="/img/brand/Babadi2.svg" alt="" />
+      </div>
+      <div className="foot-bar wrap mono">
+        <span>© 2026 Babadi Sushi · Kahuku & Haleʻiwa, HI</span>
+        <span>Brazilian style sushi · Made with aloha</span>
+      </div>
+    </footer>
+  );
+}

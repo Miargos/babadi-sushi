@@ -1,0 +1,49 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { OrderButton } from "./OrderModal";
+
+const links = [
+  { href: "#story", label: "Our story" },
+  { href: "#menu", label: "Menu" },
+  { href: "#sweet", label: "Dessert" },
+  { href: "#catering", label: "Catering" },
+  { href: "#visit", label: "Find us" },
+];
+
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(scrollY > 30);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
+      <div className="wrap">
+        <a href="#top" className="logo" aria-label="Babadi Sushi home">
+          <img src="/img/brand/Babadi1.svg" alt="Babadi Sushi" className="logo-word" />
+        </a>
+        <ul>
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={() => setOpen(false)}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <OrderButton />
+        <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+    </header>
+  );
+}
