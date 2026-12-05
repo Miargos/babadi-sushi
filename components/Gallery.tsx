@@ -1,4 +1,6 @@
 import { INSTAGRAM } from "@/data/site";
+import BrandImage from "./BrandImage";
+import Photo from "./Photo";
 
 type Tile =
   | { kind: "photo"; src: string; alt: string; size?: "tall" | "wide"; position?: string; film?: boolean }
@@ -27,13 +29,13 @@ function TileView({ t }: { t: Tile }) {
     case "logo":
       return (
         <div className="tile wide t-word rv">
-          <img src="/img/brand/Logo2.svg" alt="Babadi Sushi logo" />
+          <BrandImage src="/img/brand/Logo2.svg" alt="Babadi Sushi logo" width={379} height={300} />
         </div>
       );
     case "flower":
       return (
         <div className="tile t-aqua rv">
-          <img src="/img/brand/Plumeria18.svg" alt="" aria-hidden="true" />
+          <BrandImage src="/img/brand/Plumeria18.svg" width={121} height={140} />
         </div>
       );
     case "bora":
@@ -52,11 +54,12 @@ function TileView({ t }: { t: Tile }) {
     default:
       return (
         <div className={`tile${t.size ? ` ${t.size}` : ""} rv`}>
-          <img
+          <Photo
             className={t.film ? "film" : undefined}
             src={t.src}
             alt={t.alt}
-            loading="lazy"
+            fill
+            sizes={t.size === "wide" ? "(max-width: 720px) 100vw, 50vw" : "(max-width: 720px) 50vw, 25vw"}
             style={t.position ? { objectPosition: t.position } : undefined}
           />
         </div>
@@ -72,7 +75,7 @@ export default function Gallery() {
           <h2>
             Life on the <span className="script">North Shore</span>
           </h2>
-          <img className="wave" src="/img/brand/Wave1.svg" alt="" aria-hidden="true" />
+          <BrandImage className="wave" src="/img/brand/Wave1.svg" width={408} height={30} />
         </div>
         <a href={INSTAGRAM} target="_blank" rel="noopener" className="btn btn-aqua">
           Follow @babadisushi →

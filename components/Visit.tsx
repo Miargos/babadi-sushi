@@ -1,4 +1,6 @@
 import { trucks } from "@/data/site";
+import BrandImage from "./BrandImage";
+import Photo from "./Photo";
 import { OrderButton } from "./OrderModal";
 
 export default function Visit() {
@@ -12,7 +14,7 @@ export default function Visit() {
             <br />
             <span className="script">blue trucks</span>
           </h2>
-          <img className="wave ink" src="/img/brand/Wave1.svg" alt="" aria-hidden="true" />
+          <BrandImage className="wave ink" src="/img/brand/Wave1.svg" width={408} height={30} />
           <div className="ctas">
             <OrderButton />
             <a href="#catering" className="btn btn-paper">
@@ -22,14 +24,19 @@ export default function Visit() {
         </div>
         <div className="rv">
           <div className="visit-photo" style={{ marginTop: 0 }}>
-            <img src="/img/12.jpg" alt="The Babadi Sushi truck with a Brazilian Style Sushi sign and pink bougainvillea" />
+            <Photo
+              src="/img/12.jpg"
+              alt="The Babadi Sushi truck with a Brazilian Style Sushi sign and pink bougainvillea"
+              fill
+              sizes="(max-width: 980px) 92vw, 46vw"
+            />
           </div>
         </div>
       </div>
       <div className="wrap visit-locs rv">
         {trucks.map((t) => (
           <div key={t.id} className="loc">
-            <img className="loc-plum" src={t.plumeria} alt="" aria-hidden="true" />
+            <BrandImage className="loc-plum" src={t.plumeria.src} width={t.plumeria.width} height={t.plumeria.height} />
             <p className="mono">{t.label}</p>
             <h3>{t.name}</h3>
             <p>{t.address}</p>

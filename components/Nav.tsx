@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import BrandImage from "./BrandImage";
 import { OrderButton } from "./OrderModal";
 
 const links = [
@@ -26,7 +27,7 @@ export default function Nav() {
     <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
       <div className="wrap">
         <a href="#top" className="logo" aria-label="Babadi Sushi home">
-          <img src="/img/brand/Babadi1.svg" alt="Babadi Sushi" className="logo-word" />
+          <BrandImage src="/img/brand/Babadi1.svg" alt="Babadi Sushi" width={350} height={67} className="logo-word" />
         </a>
         <ul>
           {links.map((l) => (

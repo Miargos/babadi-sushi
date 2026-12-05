@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Dela_Gothic_One, DM_Sans, Space_Mono, Yellowtail } from "next/font/google";
+import { restaurantJsonLd, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/data/site";
 import "./globals.css";
 
 // Fonts are self-hosted by next/font. globals.css refers to them by family name
@@ -12,9 +13,31 @@ const spaceMono = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], varia
 const yellowtail = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--font-yellowtail", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Babadi Sushi · Brazilian Style Sushi · North Shore, Oʻahu",
-  description:
-    "Babadi Sushi: Brazilian style sushi food trucks in Kahuku and Haleʻiwa, on Oʻahu's North Shore. Fried sushi rolls, uramaki, nigiri, temaki and dessert sushi.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Babadi Sushi",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/img/4.jpg",
+        width: 1120,
+        height: 1400,
+        alt: "Plates of hot rolls and tuna rolls held up in front of the Babadi Sushi truck",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/img/4.jpg"],
+  },
 };
 
 export const viewport: Viewport = {
@@ -28,7 +51,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${dela.variable} ${dmSans.variable} ${spaceMono.variable} ${yellowtail.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd()).replace(/</g, "\\u003c") }}
+        />
+        {children}
+        {/* Reveal above-the-fold blocks during HTML parse. Waiting for React
+            left the headline at opacity 0 until hydration, which was the LCP. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){var n=document.querySelectorAll(".rv"),h=innerHeight||800,i,r;for(i=0;i<n.length;i++){r=n[i].getBoundingClientRect();if(r.top<h&&r.bottom>0)n[i].classList.add("in");}})();',
+          }}
+        />
+      </body>
     </html>
   );
 }
