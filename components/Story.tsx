@@ -1,9 +1,12 @@
+import BrandImage from "./BrandImage";
+import StoryVideo from "./StoryVideo";
+
 export default function Story() {
   return (
     <section className="story" id="story">
       <div className="pattern" aria-hidden="true">
-        <img src="/img/brand/Logo3.svg" alt="" style={{ width: 520, left: -140, top: -40, transform: "rotate(-14deg)" }} />
-        <img src="/img/brand/Logo3.svg" alt="" style={{ width: 460, right: -120, bottom: -60, transform: "rotate(18deg)" }} />
+        <BrandImage src="/img/brand/Logo3.svg" width={229} height={139} style={{ width: 520, left: -140, top: -40, transform: "rotate(-14deg)" }} />
+        <BrandImage src="/img/brand/Logo3.svg" width={229} height={139} style={{ width: 460, right: -120, bottom: -60, transform: "rotate(18deg)" }} />
       </div>
       <div className="wrap story-grid">
         <div className="rv">
@@ -25,14 +28,7 @@ export default function Story() {
           <p className="sign">Samara & Leticia</p>
         </div>
         <div className="story-photo rv">
-          <video
-            src="/img/story.mp4"
-            poster="/img/story-poster.jpg"
-            controls
-            playsInline
-            preload="metadata"
-            aria-label="Samara and Leticia telling the Babadi Sushi story"
-          />
+          <StoryVideo />
         </div>
         <ul className="facts rv">
           <li>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { INSTAGRAM } from "@/data/site";
+import BrandImage from "./BrandImage";
 
 export default function Footer() {
   // Newsletter is visual only for now: no email service is connected yet.
@@ -41,7 +42,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="giant" aria-hidden="true">
-        <img src="/img/brand/Babadi2.svg" alt="" />
+        <BrandImage src="/img/brand/Babadi2.svg" width={350} height={67} />
       </div>
       <div className="foot-bar wrap mono">
         <span>© 2026 Babadi Sushi · Kahuku & Haleʻiwa, HI</span>

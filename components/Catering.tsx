@@ -1,4 +1,13 @@
 import { INSTAGRAM } from "@/data/site";
+import BrandImage from "./BrandImage";
+import Photo from "./Photo";
+
+const plumSize: Record<string, { width: number; height: number }> = {
+  Plumeria15: { width: 80, height: 70 },
+  Plumeria13: { width: 61, height: 66 },
+  Plumeria16: { width: 74, height: 69 },
+  Plumeria6: { width: 83, height: 53 },
+};
 
 type Pkg = {
   theme?: "pink" | "dark";
@@ -89,17 +98,23 @@ export default function Catering() {
         <div className="cat-intro">
           <div className="cat-photos rv">
             <figure className="k1">
-              <img src="/img/11.jpg" alt="The Babadi crew behind a long table of rolls at a catered party" style={{ objectPosition: "center 60%" }} />
+              <Photo
+                src="/img/11.jpg"
+                alt="The Babadi crew behind a long table of rolls at a catered party"
+                fill
+                sizes="(max-width: 980px) 80vw, 40vw"
+                style={{ objectPosition: "center 60%" }}
+              />
             </figure>
             <figure className="k2">
-              <img src="/img/14.jpg" alt="Torching rolls at a night event" />
+              <Photo src="/img/14.jpg" alt="Torching rolls at a night event" fill sizes="(max-width: 980px) 50vw, 24vw" />
             </figure>
           </div>
           <div className="rv">
             <h2>
               We bring the <em>party</em> rolls.
             </h2>
-            <img className="wave" src="/img/brand/Wave1.svg" alt="" aria-hidden="true" />
+            <BrandImage className="wave" src="/img/brand/Wave1.svg" width={408} height={30} />
             <p>
               Weddings, birthdays, corporate events and private dinners all over Oʻahu. Platters to pick up, a full sushi
               buffet, or our chefs rolling and torching live at your event.
@@ -118,9 +133,20 @@ export default function Catering() {
         <div className="pkgs">
           {packages.map((p) => (
             <article key={p.name} className={`pkg${p.theme ? ` ${p.theme}` : ""} rv`}>
-              <img className="pkg-plum" src={`/img/brand/${p.plumeria}.svg`} alt="" aria-hidden="true" />
+              <BrandImage
+                className="pkg-plum"
+                src={`/img/brand/${p.plumeria}.svg`}
+                width={plumSize[p.plumeria].width}
+                height={plumSize[p.plumeria].height}
+              />
               <figure>
-                <img src={p.img} alt={p.alt} style={p.position ? { objectPosition: p.position } : undefined} />
+                <Photo
+                  src={p.img}
+                  alt={p.alt}
+                  fill
+                  sizes="(max-width: 720px) 92vw, (max-width: 980px) 45vw, 22vw"
+                  style={p.position ? { objectPosition: p.position } : undefined}
+                />
               </figure>
               <div className="pkg-body">
                 <p className="mono">{p.kicker}</p>

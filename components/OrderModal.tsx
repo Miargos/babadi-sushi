@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { trucks } from "@/data/site";
+import Photo from "./Photo";
 
 type Ctx = { open: () => void };
 const OrderCtx = createContext<Ctx>({ open: () => {} });
@@ -71,7 +72,15 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
                 onClick={() => setTimeout(close, 100)}
               >
                 <span className="om-photo">
-                  <img src={t.photo.src} alt={t.photo.alt} style={{ objectPosition: t.photo.position }} />
+                  {isOpen && (
+                    <Photo
+                      src={t.photo.src}
+                      alt={t.photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 90vw, 40vw"
+                      style={{ objectPosition: t.photo.position }}
+                    />
+                  )}
                 </span>
                 <span className="mono">{t.label}</span>
                 <b>{t.name}</b>

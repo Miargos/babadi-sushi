@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import BrandImage from "./BrandImage";
+import Photo from "./Photo";
 import { OrderButton } from "./OrderModal";
 
 export default function Hero() {
@@ -21,19 +23,34 @@ export default function Hero() {
           </div>
         </div>
         <div className="collage rv">
-          <img className="hero-tail hero-flower" src="/img/brand/Plumeria18.svg" alt="" aria-hidden="true" />
+          <BrandImage className="hero-tail hero-flower" src="/img/brand/Plumeria18.svg" width={121} height={140} />
           <figure className="c1">
-            <img src="/img/4.jpg" alt="Plates of hot rolls and tuna rolls held up in front of the Babadi Sushi truck" />
+            <Photo
+              src="/img/4.jpg"
+              alt="Plates of hot rolls and tuna rolls held up in front of the Babadi Sushi truck"
+              fill
+              lcp
+              sizes="(max-width: 720px) 70vw, 36vw"
+            />
           </figure>
           <figure className="c2">
-            <img
+            <Photo
               src="/img/window-handoff.jpg"
               alt="Handing two boats of sushi from the Babadi Sushi truck window with a shaka"
+              fill
+              sizes="(max-width: 720px) 55vw, 28vw"
               style={{ objectPosition: "center 40%" }}
             />
           </figure>
           <figure className="c3">
-            <img className="film" src="/img/20.jpg" alt="Eating a hot roll at the beach" style={{ objectPosition: "center 72%" }} />
+            <Photo
+              className="film"
+              src="/img/20.jpg"
+              alt="Eating a hot roll at the beach"
+              fill
+              sizes="(max-width: 720px) 48vw, 22vw"
+              style={{ objectPosition: "center 72%" }}
+            />
           </figure>
           <div className="sticker">
             <div>

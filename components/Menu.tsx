@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { menuTabs, type Group, type MenuTab } from "@/data/menu";
+import BrandImage from "./BrandImage";
+import Photo from "./Photo";
 
 function GroupBlock({ g }: { g: Group }) {
   return (
@@ -10,7 +12,7 @@ function GroupBlock({ g }: { g: Group }) {
       {g.sub && <p className="sub">{g.sub}</p>}
       {g.dishes.map((d) => (
         <div key={d.name} className={`dish${d.thumb ? " has-th" : ""}`}>
-          {d.thumb && <img className="th" src={d.thumb} alt={d.name} loading="lazy" />}
+          {d.thumb && <Photo className="th" src={d.thumb} alt={d.name} width={58} height={58} sizes="58px" />}
           <div>
             <h4>
               {d.name}
@@ -31,7 +33,9 @@ function Panel({ tab, show }: { tab: MenuTab; show: boolean }) {
       <div className="feat">
         {tab.featured.map((f) => (
           <figure key={f.name} className="fcard">
-            <img src={f.img} alt={f.name} loading="lazy" />
+            <div className="fimg">
+              <Photo src={f.img} alt={f.name} fill sizes="(max-width: 720px) 46vw, 22vw" />
+            </div>
             <figcaption>
               <b>{f.name}</b>
               <span className="mono">{f.note}</span>
@@ -57,13 +61,13 @@ export default function Menu() {
 
   return (
     <section className="menu wrap" id="menu">
-      <img className="lei" src="/img/brand/Lei1.svg" alt="" aria-hidden="true" />
+      <BrandImage className="lei" src="/img/brand/Lei1.svg" width={89} height={591} />
       <div className="sec-head rv">
         <div>
           <h2>
             The <span className="script">menu</span>
           </h2>
-          <img className="wave" src="/img/brand/Wave1.svg" alt="" aria-hidden="true" />
+          <BrandImage className="wave" src="/img/brand/Wave1.svg" width={408} height={30} />
         </div>
         <p>
           Appetizers, uramaki, nigiri, temaki and our famous fried sushi rolls. Every roll is named after a place we
@@ -91,7 +95,13 @@ export default function Menu() {
               {t.title[1]}
             </h3>
             <div className="p-img">
-              <img src={t.poster.src} alt={t.poster.alt} style={t.poster.position ? { objectPosition: t.poster.position } : undefined} />
+              <Photo
+                src={t.poster.src}
+                alt={t.poster.alt}
+                fill
+                sizes="(max-width: 720px) 92vw, 30vw"
+                style={t.poster.position ? { objectPosition: t.poster.position } : undefined}
+              />
             </div>
             <div className="p-foot mono">
               <span>{t.from}</span>

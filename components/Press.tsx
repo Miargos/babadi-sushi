@@ -1,4 +1,6 @@
 import Script from "next/script";
+import BrandImage from "./BrandImage";
+import Photo from "./Photo";
 
 const VIDEO_ID = "42769b1a-6729-4c13-8951-817671a79335";
 
@@ -8,6 +10,8 @@ export default function Press() {
       <div className="press-grid">
         <div className="rv">
           <figure className="press-video">
+            {/* The still that used to be this frame's CSS background. */}
+            <Photo src="/img/5.jpg" alt="" fill sizes="(max-width: 980px) 92vw, 46vw" />
             {/* Official Hawaii News Now (Arc "powa") player; the boot script finds this div and mounts the video. */}
             <div
               className="powa"
@@ -32,7 +36,7 @@ export default function Press() {
           <h2 style={{ marginTop: 14 }}>
             Local TV, local press & <em>lots of locals.</em>
           </h2>
-          <img className="wave" src="/img/brand/Wave1.svg" alt="" aria-hidden="true" />
+          <BrandImage className="wave" src="/img/brand/Wave1.svg" width={408} height={30} />
           <blockquote>
             “Babadi Sushi brings Brazilian sushi to Oʻahu&apos;s North Shore”
             <cite className="mono">

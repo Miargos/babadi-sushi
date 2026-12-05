@@ -1,8 +1,11 @@
+import BrandImage from "./BrandImage";
+import Photo from "./Photo";
+
 export default function Sweet() {
   return (
     <section className="sweet" id="sweet">
-      <img className="deco" src="/img/brand/Plumeria16.svg" alt="" aria-hidden="true" style={{ width: 150, right: "4%", top: "6%", rotate: "18deg" }} />
-      <img className="deco" src="/img/brand/Plumeria17.svg" alt="" aria-hidden="true" style={{ width: 110, left: "3%", bottom: "7%", rotate: "-20deg" }} />
+      <BrandImage className="deco" src="/img/brand/Plumeria16.svg" width={74} height={69} style={{ width: 150, right: "4%", top: "6%", rotate: "18deg" }} />
+      <BrandImage className="deco" src="/img/brand/Plumeria17.svg" width={80} height={69} style={{ width: 110, left: "3%", bottom: "7%", rotate: "-20deg" }} />
       <div className="wrap">
         <div className="rv">
           <p className="mono">Save room</p>
@@ -25,13 +28,13 @@ export default function Sweet() {
         </div>
         <div className="sweet-grid rv">
           <figure className="s1">
-            <img src="/img/8.jpg" alt="A kid with chocolate on his face holding dessert sushi" />
+            <Photo src="/img/8.jpg" alt="A kid with chocolate on his face holding dessert sushi" fill sizes="(max-width: 720px) 46vw, 24vw" />
           </figure>
           <figure className="s2">
-            <img src="/img/21.jpg" alt="Dessert sushi with Nutella on a wooden tray" />
+            <Photo src="/img/21.jpg" alt="Dessert sushi with Nutella on a wooden tray" fill sizes="(max-width: 720px) 46vw, 22vw" />
           </figure>
           <figure className="s3">
-            <img src="/img/22.jpg" alt="Nutella and doce de leite over cinnamon sugar" />
+            <Photo src="/img/22.jpg" alt="Nutella and doce de leite over cinnamon sugar" fill sizes="(max-width: 720px) 46vw, 22vw" />
           </figure>
         </div>
       </div>
