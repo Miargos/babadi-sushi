@@ -14,7 +14,7 @@ type Span = { _type: "span"; text: string; marks?: string[] };
 type MarkDef = { _key: string; _type: string; href?: string; blank?: boolean };
 type Block = PTBlock & { style?: string; listItem?: "bullet" | "number"; level?: number; children?: Span[]; markDefs?: MarkDef[] };
 
-/** Links to this site (current address, babadisushi.com or any babadi-sushi*.vercel.app) open in the same tab. */
+/** Links to this site (babadisushi.com, with or without www, or any babadi-sushi*.vercel.app) open in the same tab. */
 const SITE_HOST = new URL(SITE_URL).hostname;
 function isOwnSite(href: string): boolean {
   try {

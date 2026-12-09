@@ -40,7 +40,7 @@ Each section of the page has its own file in `components/`, in page order in `ap
 
 ## Deploy
 
-The production site is [babadi-sushi-roan.vercel.app](https://babadi-sushi-roan.vercel.app), hosted on Vercel. Pushing `main` deploys it. Locally, with the Vercel CLI linked to the project:
+The production site is [babadisushi.com](https://babadisushi.com) (`www` redirects there), hosted on Vercel; [babadi-sushi-roan.vercel.app](https://babadi-sushi-roan.vercel.app) serves the same deployment. `SITE_URL` in `data/site.tsx` is the address used in canonical links, Open Graph, JSON-LD, the sitemap and robots.txt. Pushing `main` deploys it. Locally, with the Vercel CLI linked to the project:
 
 ```bash
 npx vercel          # preview

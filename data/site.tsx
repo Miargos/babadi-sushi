@@ -1,6 +1,6 @@
 export const INSTAGRAM = "https://www.instagram.com/babadisushi/";
 
-export const SITE_URL = "https://babadi-sushi-roan.vercel.app";
+export const SITE_URL = "https://babadisushi.com";
 export const SITE_TITLE = "Babadi Sushi · Brazilian Style Sushi · North Shore, Oʻahu";
 export const SITE_DESCRIPTION =
   "Babadi Sushi: Brazilian style sushi food trucks in Kahuku and Haleʻiwa, on Oʻahu's North Shore. Fried sushi rolls, uramaki, nigiri, temaki and dessert sushi.";
