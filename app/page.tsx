@@ -10,8 +10,14 @@ import Visit from "@/components/Visit";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { OrderProvider } from "@/components/OrderModal";
+import { getPosts } from "@/lib/sanity";
 
-export default function Home() {
+// Rebuilt hourly so the Blog link appears once the first post is published.
+export const revalidate = 3600;
+
+export default async function Home() {
+  // A Sanity outage must not take the home page down: no posts, no Blog link.
+  const hasBlog = (await getPosts().catch(() => [])).length > 0;
   return (
     <OrderProvider>
       {/* Shared SVG symbols (the catering background leaves). */}
@@ -26,7 +32,7 @@ export default function Home() {
         </defs>
       </svg>
 
-      <Nav />
+      <Nav hasBlog={hasBlog} />
       <main>
         <Hero />
         <Marquee />
@@ -38,7 +44,7 @@ export default function Home() {
         <Press />
         <Visit />
       </main>
-      <Footer />
+      <Footer hasBlog={hasBlog} />
       <Reveal />
     </OrderProvider>
   );

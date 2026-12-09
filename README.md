@@ -24,8 +24,19 @@ npm start        # serve the production build
 | All styles | `app/globals.css` |
 | Fonts, page title, SEO description | `app/layout.tsx` |
 | Images, video, brand SVGs | `public/img/` |
+| Blog pages and Sanity client | `app/blog/`, `lib/` |
 
 Each section of the page has its own file in `components/`, in page order in `app/page.tsx`.
+
+## Blog
+
+`/blog` and `/blog/<slug>` read posts from Sanity (project `egn3vvun`, dataset `production`, public, no token). Write and publish in the Studio at [babadisushi.sanity.studio](https://babadisushi.sanity.studio); posts are written in English.
+
+- A published post shows up on the site within an hour (`revalidate = 3600`), no redeploy needed. Drafts and posts dated in the future stay hidden.
+- While there are no posts, `/blog` exists but is `noindex`, stays out of the sitemap, and the Blog link is hidden in the nav and footer. The first post turns all three on.
+- Code: `lib/sanity.ts` (queries and image URLs), `lib/portable.ts` (post body to HTML), `app/blog/`, `components/PostCard.tsx`; styles in `app/blog/blog.css`, loaded only on blog pages.
+- The Studio schema is managed from the Miargos Sanity account, not from this repo.
+- To preview posts locally without publishing: `BLOG_FIXTURE=path/to/posts.json npm run build` (a JSON list in the shape of `Post` in `lib/sanity.ts`). Keep the fixture outside the repo.
 
 ## Deploy
 

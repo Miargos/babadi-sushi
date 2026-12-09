@@ -12,7 +12,16 @@ const links = [
   { href: "#visit", label: "Find us" },
 ];
 
-export default function Nav() {
+type Props = {
+  /** Off the home page, section links point back to "/#…" and the logo to "/". */
+  home?: boolean;
+  /** Adds the Blog link once at least one post is published. */
+  hasBlog?: boolean;
+};
+
+export default function Nav({ home = true, hasBlog = false }: Props) {
+  const base = home ? "" : "/";
+  const items = hasBlog ? [...links, { href: "/blog", label: "Blog" }] : links;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -26,13 +35,13 @@ export default function Nav() {
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
       <div className="wrap">
-        <a href="#top" className="logo" aria-label="Babadi Sushi home">
+        <a href={home ? "#top" : "/"} className="logo" aria-label="Babadi Sushi home">
           <BrandImage src="/img/brand/Babadi1.svg" alt="Babadi Sushi" width={350} height={67} className="logo-word" />
         </a>
         <ul>
-          {links.map((l) => (
+          {items.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)}>
+              <a href={l.href.startsWith("#") ? base + l.href : l.href} onClick={() => setOpen(false)}>
                 {l.label}
               </a>
             </li>

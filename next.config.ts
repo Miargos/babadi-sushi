@@ -21,6 +21,8 @@ import type { NextConfig } from "next";
  * - imasdk.googleapis.com, Google ad hosts (playVideoAds is true)
  * - *.litix.io (Mux beacons shipped inside the player)
  *
+ * Blog (/blog): photos inside a post load straight from cdn.sanity.io.
+ *
  * 'unsafe-inline' covers Next's bootstrap scripts, the JSON-LD block, and
  * the style attributes already in the markup. Nonces would force the page
  * to render dynamically, which fights the LCP work.
@@ -61,6 +63,7 @@ function contentSecurityPolicy(): string {
       "https://www.gstatic.com",
       "https://www.google.com",
       "https://maps.gstatic.com",
+      "https://cdn.sanity.io",
     ].join(" "),
     "font-src 'self' data:",
     [
@@ -135,6 +138,9 @@ const nextConfig: NextConfig = {
     // Optimized responses live at least this long. /img itself is immutable
     // for a year (see headers), and the optimizer keeps the longer of the two.
     minimumCacheTTL: 60 * 60 * 24 * 31,
+    // Blog covers and cards come from Sanity. A replaced photo gets a new
+    // asset URL, so the long cache above never serves a stale one.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   async headers() {
     const rules = [

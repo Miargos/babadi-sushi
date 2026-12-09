@@ -4,7 +4,15 @@ import { useState } from "react";
 import { INSTAGRAM } from "@/data/site";
 import BrandImage from "./BrandImage";
 
-export default function Footer() {
+type Props = {
+  /** Off the home page, section links point back to "/#…". */
+  home?: boolean;
+  /** Adds the Blog link once at least one post is published. */
+  hasBlog?: boolean;
+};
+
+export default function Footer({ home = true, hasBlog = false }: Props) {
+  const base = home ? "" : "/";
   // Newsletter is visual only for now: no email service is connected yet.
   const [joined, setJoined] = useState(false);
 
@@ -28,16 +36,17 @@ export default function Footer() {
             </form>
           </div>
           <nav className="foot-links">
-            <a href="#menu">Menu</a>
+            <a href={`${base}#menu`}>Menu</a>
             <a href={INSTAGRAM} target="_blank" rel="noopener">
               Instagram
             </a>
-            <a href="#sweet">Dessert</a>
+            <a href={`${base}#sweet`}>Dessert</a>
             <a href="#">TikTok</a>
-            <a href="#catering">Catering</a>
+            <a href={`${base}#catering`}>Catering</a>
             <a href="#">Google Maps</a>
-            <a href="#visit">Find us</a>
+            <a href={`${base}#visit`}>Find us</a>
             <a href="#">Gift cards</a>
+            {hasBlog && <a href="/blog">Blog</a>}
           </nav>
         </div>
       </div>
