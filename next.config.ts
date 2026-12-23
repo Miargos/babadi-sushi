@@ -23,6 +23,11 @@ import type { NextConfig } from "next";
  *
  * Blog (/blog): photos inside a post load straight from cdn.sanity.io.
  *
+ * Google tag (GTM-TZKQN89D), installed from the root layout:
+ * - www.googletagmanager.com (gtm.js, and the noscript iframe if a tag uses it)
+ * - www.google-analytics.com, *.google-analytics.com, *.analytics.google.com
+ *   (GA4 collect / gtag beacons once a destination is configured in GTM)
+ *
  * 'unsafe-inline' covers Next's bootstrap scripts, the JSON-LD block, and
  * the style attributes already in the markup. Nonces would force the page
  * to render dynamically, which fights the LCP work.
@@ -47,6 +52,7 @@ function contentSecurityPolicy(): string {
       "https://www.google.com",
       "https://adservice.google.com",
       "https://www.gstatic.com",
+      "https://www.googletagmanager.com",
     ]
       .filter(Boolean)
       .join(" "),
@@ -64,6 +70,10 @@ function contentSecurityPolicy(): string {
       "https://www.google.com",
       "https://maps.gstatic.com",
       "https://cdn.sanity.io",
+      "https://www.googletagmanager.com",
+      "https://www.google-analytics.com",
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
     ].join(" "),
     "font-src 'self' data:",
     [
@@ -88,6 +98,11 @@ function contentSecurityPolicy(): string {
       "https://adservice.google.com",
       "https://tpc.googlesyndication.com",
       "https://csi.gstatic.com",
+      "https://www.googletagmanager.com",
+      "https://www.google-analytics.com",
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://www.google.com",
     ].join(" "),
     [
       "frame-src",
@@ -97,6 +112,7 @@ function contentSecurityPolicy(): string {
       "https://googleads.g.doubleclick.net",
       "https://tpc.googlesyndication.com",
       "https://securepubads.g.doubleclick.net",
+      "https://www.googletagmanager.com",
     ].join(" "),
     "worker-src 'self' blob:",
     "manifest-src 'self'",
