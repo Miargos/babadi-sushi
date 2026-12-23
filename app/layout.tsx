@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Dela_Gothic_One, DM_Sans, Space_Mono, Yellowtail } from "next/font/google";
+import GoogleTag from "@/components/GoogleTag";
 import { restaurantJsonLd, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/data/site";
 import "./globals.css";
 
@@ -51,6 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${dela.variable} ${dmSans.variable} ${spaceMono.variable} ${yellowtail.variable}`}
     >
+      <head>
+        <GoogleTag />
+      </head>
       <body>
         <script
           type="application/ld+json"

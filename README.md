@@ -49,6 +49,7 @@ npx vercel --prod   # production
 
 ## Notes
 
+- The Google tag (`GTM-TZKQN89D`) is installed once in the root layout `<head>` via `components/GoogleTag.tsx`, so every page gets a single copy.
 - Fonts are self-hosted with `next/font`. `globals.css` refers to them by family name so glyphs the fonts lack (like →) fall back to the system font, exactly like the original site.
 - The "Order online" popup (`components/OrderModal.tsx`) loads its maps only when first opened.
 - The newsletter form in the footer is visual only; no email service is connected yet. Submitting it shows "Obrigado" and does not send the address anywhere.
